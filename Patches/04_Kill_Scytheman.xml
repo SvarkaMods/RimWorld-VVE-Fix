@@ -7,15 +7,9 @@
         <match Class="PatchOperationSequence">
             <operations>
                 <li Class="PatchOperationConditional">
-                    <xpath>Defs/Vehicles.VehicleDef[defName="VVE_Scytheman" or contains(@Name, "Scytheman")]</xpath>
+                    <xpath>Defs/*[contains(defName, "Scytheman") or contains(@Name, "Scytheman") or .//*[text()="VVE_Scytheman"]]</xpath>
                     <match Class="PatchOperationRemove">
-                        <xpath>Defs/Vehicles.VehicleDef[defName="VVE_Scytheman" or contains(@Name, "Scytheman")]</xpath>
-                    </match>
-                </li>
-                <li Class="PatchOperationConditional">
-                    <xpath>Defs/Vehicles.VehicleBuildDef[thingToSpawn="VVE_Scytheman" or contains(defName, "Scytheman") or contains(@Name, "Scytheman")]</xpath>
-                    <match Class="PatchOperationRemove">
-                        <xpath>Defs/Vehicles.VehicleBuildDef[thingToSpawn="VVE_Scytheman" or contains(defName, "Scytheman") or contains(@Name, "Scytheman")]</xpath>
+                        <xpath>Defs/*[contains(defName, "Scytheman") or contains(@Name, "Scytheman") or .//*[text()="VVE_Scytheman"]]</xpath>
                     </match>
                 </li>
             </operations>
