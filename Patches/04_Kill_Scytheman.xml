@@ -13,9 +13,9 @@
                     </match>
                 </li>
                 <li Class="PatchOperationConditional">
-                    <xpath>Defs/Vehicles.VehicleBuildDef[defName="VVE_Scytheman_Blueprint" or contains(@Name, "Scytheman")]</xpath>
+                    <xpath>Defs/Vehicles.VehicleBuildDef[thingToSpawn="VVE_Scytheman" or contains(defName, "Scytheman") or contains(@Name, "Scytheman")]</xpath>
                     <match Class="PatchOperationRemove">
-                        <xpath>Defs/Vehicles.VehicleBuildDef[defName="VVE_Scytheman_Blueprint" or contains(@Name, "Scytheman")]</xpath>
+                        <xpath>Defs/Vehicles.VehicleBuildDef[thingToSpawn="VVE_Scytheman" or contains(defName, "Scytheman") or contains(@Name, "Scytheman")]</xpath>
                     </match>
                 </li>
             </operations>
