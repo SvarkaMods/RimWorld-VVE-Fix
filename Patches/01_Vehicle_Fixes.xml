@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+    <Operation Class="PatchOperationFindMod">
+        <mods><li>OskarPotocki.VanillaVehiclesExpanded</li></mods>
+        <match Class="PatchOperationSequence">
+            <operations>
+                <li Class="PatchOperationRemove"><xpath>Defs/Vehicles.VehicleDef/vehicleMovementPermissions</xpath></li>
+                <li Class="PatchOperationRemove"><xpath>Defs/Vehicles.VehicleDef/properties/roles</xpath></li>
+                <li Class="PatchOperationAdd">
+                    <xpath>Defs/Vehicles.VehicleDef/properties</xpath>
+                    <value>
+                        <roles>
+                            <li><key>driver</key><label>Driver</label><slots>1</slots><slotsToOperate>1</slotsToOperate><handlingTypes><li>Movement</li></handlingTypes></li>
+                            <li><key>gunner</key><label>Gunner</label><slots>1</slots><slotsToOperate>1</slotsToOperate><handlingTypes><li>Turret</li></handlingTypes></li>
+                        </roles>
+                    </value>
+                </li>
+            </operations>
+        </match>
+    </Operation>
+</Patch>

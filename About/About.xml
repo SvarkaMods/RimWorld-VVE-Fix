@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>VVE Fix (Optimized + Doors DLL)</name>
+  <author>DeepSeek &amp; Zver</author>
+  <packageId>deepseek.vve.fix</packageId>
+  <description>Final compatibility patch for Vanilla Vehicles Expanded (VVE) and Vehicle Framework (VF) 1.7+.
+
+THE PROBLEM:
+VF 1.7 changed its XML structure. Because of this, the old VVE fails to load its vehicles, causing empty squares in the architect menu, UI freezes, and the inability to place blueprints. The automatic garage doors also broke due to a typo in the VVE code.
+
+WHAT THIS MOD DOES:
+1. Restores vehicle loading and driver/gunner roles (via XML patches).
+2. Fixes the architect menu UI (removes empty squares and placement freezes).
+3. Completely removes the broken 'Scytheman' rocket vehicle, which caused errors and broke the camera zoom.
+4. Includes a custom compiled C# DLL patch that intercepts the missing 'OpenedOpened' definitions. It fixes the automatic garage doors without breaking their original animations.
+5. Suppresses false-positive error spam from the Customize Weapon (CWF) mod (via C# DLL).
+6. Fixes missing sound definitions for some WW2 weapons.
+
+PERFORMANCE:
+- All XML patches are strictly conditional. Zero performance impact if VVE is not installed.
+- The C# DLL uses Harmony to smoothly intercept errors, stopping infinite error loops that drained CPU resources.
+
+IMPORTANT NOTES:
+- RimWar must be disabled and purged from the save file to avoid massive lag.
+- If VVE or VF receives an official update, disable this patch to avoid conflicts.</description>
+  <supportedVersions>
+    <li>1.6</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>SmashPhil.VehicleFramework</packageId>
+      <displayName>Vehicle Framework</displayName>
+    </li>
+    <li>
+      <packageId>OskarPotocki.VanillaVehiclesExpanded</packageId>
+      <displayName>Vanilla Vehicles Expanded</displayName>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>SmashPhil.VehicleFramework</li>
+    <li>OskarPotocki.VanillaVehiclesExpanded</li>
+  </loadAfter>
+</ModMetaData>

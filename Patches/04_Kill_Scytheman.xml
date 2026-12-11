@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+    <Operation Class="PatchOperationRemove">
+        <xpath>Defs/Vehicles.VehicleDef[defName="VVE_Scytheman"]</xpath>
+    </Operation>
+    <Operation Class="PatchOperationRemove">
+        <xpath>Defs/Vehicles.VehicleBuildDef[defName="VVE_Scytheman_Blueprint"]</xpath>
+    </Operation>
+    <Operation Class="PatchOperationRemove">
+        <xpath>Defs/Vehicles.VehicleDef[contains(@Name, "Scytheman")]</xpath>
+    </Operation>
+    <Operation Class="PatchOperationRemove">
+        <xpath>Defs/Vehicles.VehicleBuildDef[contains(@Name, "Scytheman")]</xpath>
+    </Operation>
+</Patch>
