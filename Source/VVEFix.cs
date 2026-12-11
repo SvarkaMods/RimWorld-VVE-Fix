@@ -1,6 +1,9 @@
 using HarmonyLib;
 using Verse;
+using RimWorld;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace VVEFixDLL
 {
@@ -11,6 +14,71 @@ namespace VVEFixDLL
         {
             var harmony = new Harmony("DeepSeek.VVE.Fix.Doors");
             harmony.PatchAll();
+            ForcePurgeScytheman();
+        }
+
+        // ������������� �������� Scytheman � ��� ����� �� ��� ������ � ���� ���� ��� ������
+        private static void ForcePurgeScytheman()
+        {
+            try
+            {
+                // 1. ������ ��� ������ �� ���� �������� ������������� (������� ������ �������)
+                foreach (var cat in DefDatabase<DesignationCategoryDef>.AllDefsListForReading)
+                {
+                    if (cat == null) continue;
+
+                    var resolvedList = Traverse.Create(cat).Field("resolvedDesignators").GetValue<List<Designator>>();
+                    if (resolvedList != null)
+                    {
+                        resolvedList.RemoveAll(IsBrokenOrScytheman);
+                    }
+                }
+
+                // 2. ������� ����� �� ���� VehicleBuildDef ����� ���������
+                var vehicleBuildDefType = AccessTools.TypeByName("Vehicles.VehicleBuildDef");
+                if (vehicleBuildDefType != null)
+                {
+                    var dbType = typeof(DefDatabase<>).MakeGenericType(vehicleBuildDefType);
+                    var allDefs = Traverse.Create(dbType).Property("AllDefsListForReading").GetValue<System.Collections.IList>();
+                    var removeMethod = AccessTools.Method(dbType, "Remove");
+
+                    if (allDefs != null && removeMethod != null)
+                    {
+                        var toRemove = new List<object>();
+                        foreach (var def in allDefs)
+                        {
+                            var d = def as Def;
+                            var thingToSpawn = Traverse.Create(def).Field("thingToSpawn").GetValue();
+                            if ((d?.defName != null && d.defName.Contains("Scytheman")) || thingToSpawn == null)
+                            {
+                                toRemove.Add(def);
+                            }
+                        }
+
+                        foreach (var badDef in toRemove)
+                        {
+                            removeMethod.Invoke(null, new[] { badDef });
+                        }
+                    }
+                }
+            }
+            catch { }
+        }
+
+        public static bool IsBrokenOrScytheman(Designator d)
+        {
+            if (d is Designator_Build build && build.PlacingDef != null)
+            {
+                if (build.PlacingDef.defName != null && build.PlacingDef.defName.Contains("Scytheman"))
+                    return true;
+
+                if (build.PlacingDef.GetType().Name == "VehicleBuildDef")
+                {
+                    var thingToSpawn = Traverse.Create(build.PlacingDef).Field("thingToSpawn").GetValue();
+                    if (thingToSpawn == null) return true;
+                }
+            }
+            return false;
         }
     }
 
@@ -42,7 +110,7 @@ namespace VVEFixDLL
         }
     }
 
-    // Патч применяется ТОЛЬКО если у игрока установлен мод Customize Weapon (CWF)
+    // ���� ����������� ������ ���� � ������ ���������� ��� Customize Weapon (CWF)
     [HarmonyPatch("CWF.CompAbilityProvider", "PruneStoredStates")]
     public static class Patch_CWF_Optimization
     {
@@ -57,7 +125,7 @@ namespace VVEFixDLL
         }
     }
 
-    // Точечный фильтр лога (глушим только ошибки VVE/VF, не затрагивая чужие моды)
+    // �������� ������ ���� (������ ������ ������ VVE/VF, �� ���������� ����� ����)
     [HarmonyPatch(typeof(Log), nameof(Log.Error))]
     public static class Patch_Log_Filter
     {
@@ -67,6 +135,7 @@ namespace VVEFixDLL
 
             if (text.Contains("RNShot50Cal") ||
                 text.Contains("VVE_GarageAutoDoor") ||
+                text.Contains("Scytheman") ||
                 (text.Contains("Could not resolve cross-reference") && (text.Contains("VVE_") || text.Contains("VF_"))))
             {
                 return false;
@@ -75,7 +144,7 @@ namespace VVEFixDLL
         }
     }
 
-    // Глушим предупреждения о переводе
+    // ������ �������������� � ��������
     [HarmonyPatch(typeof(Log), nameof(Log.Warning))]
     public static class Patch_Log_Warning_Filter
     {
@@ -88,5 +157,26 @@ namespace VVEFixDLL
             return true;
         }
     }
+
+    // ���������: �������� ������ ������� ��� ����� ������� ������ ������ �������
+    [HarmonyPatch(typeof(DesignationCategoryDef), nameof(DesignationCategoryDef.ResolvedAllowedDesignators), MethodType.Getter)]
+    public static class Patch_RemoveEmptyVehicleSquare_Resolved
+    {
+        public static void Postfix(ref IEnumerable<Designator> __result)
+        {
+            if (__result != null)
+                __result = __result.Where(d => !Main.IsBrokenOrScytheman(d));
+        }
+    }
+
+    [HarmonyPatch(typeof(DesignationCategoryDef), nameof(DesignationCategoryDef.AllResolvedDesignators), MethodType.Getter)]
+    public static class Patch_RemoveEmptyVehicleSquare_All
+    {
+        public static void Postfix(ref List<Designator> __result)
+        {
+            if (__result != null)
+                __result.RemoveAll(Main.IsBrokenOrScytheman);
+        }
+    }
 }
-                                                                                                                                                                                             �>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+                                          
