@@ -3,6 +3,7 @@
   <name>VVE Fix (Optimized + Doors DLL)</name>
   <author>DeepSeek &amp; Zver</author>
   <packageId>deepseek.vve.fix</packageId>
+  <modVersion>1.0.3</modVersion>
   <description>Final compatibility patch for Vanilla Vehicles Expanded (VVE) and Vehicle Framework (VF) 1.7+.
 
 THE PROBLEM:
@@ -10,18 +11,17 @@ VF 1.7 changed its XML structure. Because of this, the old VVE fails to load its
 
 WHAT THIS MOD DOES:
 1. Restores vehicle loading and driver/gunner roles (via XML patches).
-2. Fixes the architect menu UI (removes empty squares and placement freezes).
-3. Completely removes the broken 'Scytheman' rocket vehicle, which caused errors and broke the camera zoom.
+2. Fixes the architect menu UI and binds vehicle blueprints to the build tab.
+3. Completely removes the broken 'Scytheman' rocket vehicle and its blueprint.
 4. Includes a custom compiled C# DLL patch that intercepts the missing 'OpenedOpened' definitions. It fixes the automatic garage doors without breaking their original animations.
-5. Suppresses false-positive error spam from the Customize Weapon (CWF) mod (via C# DLL).
-6. Fixes missing sound definitions for some WW2 weapons.
+5. Safely suppresses error spam from the Customize Weapon (CWF) mod if installed.
 
 PERFORMANCE:
-- All XML patches are strictly conditional. Zero performance impact if VVE is not installed.
-- The C# DLL uses Harmony to smoothly intercept errors, stopping infinite error loops that drained CPU resources.
+- All XML patches are strictly conditional and target only VVE vehicles.
+- The C# DLL uses Harmony to smoothly intercept errors without affecting other mods.
 
 IMPORTANT NOTES:
-- RimWar must be disabled and purged from the save file to avoid massive lag.
+- Place this mod AFTER Vehicle Framework, Vanilla Vehicles Expanded, and any VVE translation/addon mods.
 - If VVE or VF receives an official update, disable this patch to avoid conflicts.</description>
   <supportedVersions>
     <li>1.6</li>
@@ -30,14 +30,17 @@ IMPORTANT NOTES:
     <li>
       <packageId>SmashPhil.VehicleFramework</packageId>
       <displayName>Vehicle Framework</displayName>
+      <steamWorkshopUrl>https://steamcommunity.com</steamWorkshopUrl>
     </li>
     <li>
       <packageId>OskarPotocki.VanillaVehiclesExpanded</packageId>
       <displayName>Vanilla Vehicles Expanded</displayName>
+      <steamWorkshopUrl>https://steamcommunity.com</steamWorkshopUrl>
     </li>
   </modDependencies>
   <loadAfter>
     <li>SmashPhil.VehicleFramework</li>
     <li>OskarPotocki.VanillaVehiclesExpanded</li>
+    <li>Mewn.RUS.VanillaVehiclesExpanded</li>
   </loadAfter>
 </ModMetaData>
