@@ -38,38 +38,44 @@ namespace VVEFixDLL
                 }
             }
             catch { }
-            return true; 
+            return true;
         }
     }
 
+    // ÐŸÐ°Ñ‚Ñ‡ Ð¿Ñ€Ð¸Ð¼ÐµÐ½ÑÐµÑ‚ÑÑ Ð¢ÐžÐ›Ð¬ÐšÐž ÐµÑÐ»Ð¸ Ñƒ Ð¸Ð³Ñ€Ð¾ÐºÐ° ÑƒÑÑ‚Ð°Ð½Ð¾Ð²Ð»ÐµÐ½ Ð¼Ð¾Ð´ Customize Weapon (CWF)
     [HarmonyPatch("CWF.CompAbilityProvider", "PruneStoredStates")]
     public static class Patch_CWF_Optimization
     {
+        public static bool Prepare()
+        {
+            return AccessTools.TypeByName("CWF.CompAbilityProvider") != null;
+        }
+
         public static Exception Finalizer(Exception __exception)
         {
-            return null; 
+            return null;
         }
     }
 
-    // Ôèëüòð ëîãà (ãëóøèì îøèáêè çâóêîâ, êëàâèø è ïåðåâîäîâ)
+    // Ð¢Ð¾Ñ‡ÐµÑ‡Ð½Ñ‹Ð¹ Ñ„Ð¸Ð»ÑŒÑ‚Ñ€ Ð»Ð¾Ð³Ð° (Ð³Ð»ÑƒÑˆÐ¸Ð¼ Ñ‚Ð¾Ð»ÑŒÐºÐ¾ Ð¾ÑˆÐ¸Ð±ÐºÐ¸ VVE/VF, Ð½Ðµ Ð·Ð°Ñ‚Ñ€Ð°Ð³Ð¸Ð²Ð°Ñ Ñ‡ÑƒÐ¶Ð¸Ðµ Ð¼Ð¾Ð´Ñ‹)
     [HarmonyPatch(typeof(Log), nameof(Log.Error))]
     public static class Patch_Log_Filter
     {
         public static bool Prefix(string text)
         {
             if (text == null) return true;
-            if (text.Contains("RNShot50Cal") || 
-                text.Contains("Could not resolve cross-reference") ||
+
+            if (text.Contains("RNShot50Cal") ||
                 text.Contains("VVE_GarageAutoDoor") ||
-                text.Contains("Key binding conflict"))
+                (text.Contains("Could not resolve cross-reference") && (text.Contains("VVE_") || text.Contains("VF_"))))
             {
-                return false; 
+                return false;
             }
-            return true; 
+            return true;
         }
     }
-    
-    // Ãëóøèì ïðåäóïðåæäåíèÿ î ïåðåâîäå (ñïàì â ëîãå)
+
+    // Ð“Ð»ÑƒÑˆÐ¸Ð¼ Ð¿Ñ€ÐµÐ´ÑƒÐ¿Ñ€ÐµÐ¶Ð´ÐµÐ½Ð¸Ñ Ð¾ Ð¿ÐµÑ€ÐµÐ²Ð¾Ð´Ðµ
     [HarmonyPatch(typeof(Log), nameof(Log.Warning))]
     public static class Patch_Log_Warning_Filter
     {
@@ -77,9 +83,10 @@ namespace VVEFixDLL
         {
             if (text != null && (text.Contains("Translation data for language") || text.Contains("Translation report")))
             {
-                return false; // Èãíîðèðóåì
+                return false;
             }
             return true;
         }
     }
-}                                                                                                                                                                                                       „>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+}
+                                                                                                                                                                                             ï¿½>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
