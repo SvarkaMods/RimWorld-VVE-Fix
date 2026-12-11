@@ -25,15 +25,15 @@
                     </nomatch>
                 </li>
                 <li Class="PatchOperationConditional">
-                    <xpath>Defs/Vehicles.VehicleBuildDef[starts-with(defName, "VVE_")]/designationCategory</xpath>
+                    <xpath>Defs/Vehicles.VehicleBuildDef[starts-with(defName, "VVE_") and not(contains(defName, "Scytheman"))]/designationCategory</xpath>
                     <match Class="PatchOperationReplace">
-                        <xpath>Defs/Vehicles.VehicleBuildDef[starts-with(defName, "VVE_")]/designationCategory</xpath>
+                        <xpath>Defs/Vehicles.VehicleBuildDef[starts-with(defName, "VVE_") and not(contains(defName, "Scytheman"))]/designationCategory</xpath>
                         <value>
                             <designationCategory>VVE_Vehicles</designationCategory>
                         </value>
                     </match>
                     <nomatch Class="PatchOperationAdd">
-                        <xpath>Defs/Vehicles.VehicleBuildDef[starts-with(defName, "VVE_")]</xpath>
+                        <xpath>Defs/Vehicles.VehicleBuildDef[starts-with(defName, "VVE_") and not(contains(defName, "Scytheman"))]</xpath>
                         <value>
                             <designationCategory>VVE_Vehicles</designationCategory>
                         </value>
@@ -43,3 +43,4 @@
         </match>
     </Operation>
 </Patch>
+
