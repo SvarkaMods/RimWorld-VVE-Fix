@@ -1,28 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
   <name>VVE Fix (Optimized + Doors DLL)</name>
-  <author>DeepSeek &amp; Zver</author>
+  <author>DeepSeek and Zver</author>
   <packageId>deepseek.vve.fix</packageId>
-  <modVersion>1.0.4</modVersion>
-  <description>Final compatibility patch for Vanilla Vehicles Expanded (VVE) and Vehicle Framework (VF) 1.7+.
-
-THE PROBLEM:
-VF 1.7 changed its XML structure. Because of this, the old VVE fails to load its vehicles, causing empty squares in the architect menu, UI freezes, and the inability to place blueprints. The automatic garage doors also broke due to a typo in the VVE code.
+  <modVersion>1.0.8</modVersion>
+  <description>Compatibility and performance patch for Vanilla Vehicles Expanded (VVE) and Vehicle Framework (VF) 1.7+.
 
 WHAT THIS MOD DOES:
-1. Restores vehicle loading and driver/gunner roles (via XML patches).
-2. Fixes the architect menu UI and binds vehicle blueprints to the build tab.
-3. Completely removes the broken 'Scytheman' rocket vehicle and its blueprint.
-4. Includes a custom compiled C# DLL patch that intercepts the missing 'OpenedOpened' definitions. It fixes the automatic garage doors without breaking their original animations.
-5. Safely suppresses error spam from the Customize Weapon (CWF) mod if installed.
+1. Restores vehicle loading and assigns accurate Driver, Gunner, and Passenger roles.
+2. Fixes the architect menu UI and binds VVE blueprints cleanly to the build tab.
+3. Safely removes the broken Scytheman rocket vehicle and its blueprint.
+4. Fixes automatic garage doors (OpenedOpened typo) via lightweight Harmony DLL.
+5. Safely suppresses CWF error spam only when Customize Weapon is installed.
+6. Optimizes tooltips for vehicle blueprints to prevent UI lag on older CPUs.
 
-PERFORMANCE:
-- All XML patches are strictly conditional and target only VVE vehicles.
-- The C# DLL uses Harmony to smoothly intercept errors without affecting other mods.
-
-IMPORTANT NOTES:
-- Place this mod AFTER Vehicle Framework, Vanilla Vehicles Expanded, and any VVE translation/addon mods.
-- If VVE or VF receives an official update, disable this patch to avoid conflicts.</description>
+LOAD ORDER:
+Place this mod AFTER Vehicle Framework, Vanilla Vehicles Expanded, and any VVE translation or addon mods.</description>
   <supportedVersions>
     <li>1.6</li>
   </supportedVersions>
@@ -30,12 +23,12 @@ IMPORTANT NOTES:
     <li>
       <packageId>SmashPhil.VehicleFramework</packageId>
       <displayName>Vehicle Framework</displayName>
-      <steamWorkshopUrl>https://steamcommunity.com</steamWorkshopUrl>
+      <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2505569948</steamWorkshopUrl>
     </li>
     <li>
       <packageId>OskarPotocki.VanillaVehiclesExpanded</packageId>
       <displayName>Vanilla Vehicles Expanded</displayName>
-      <steamWorkshopUrl>https://steamcommunity.com</steamWorkshopUrl>
+      <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=3014436925</steamWorkshopUrl>
     </li>
   </modDependencies>
   <loadAfter>
