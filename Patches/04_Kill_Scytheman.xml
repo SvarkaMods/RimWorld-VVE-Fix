@@ -6,11 +6,11 @@
         </mods>
         <match Class="PatchOperationSequence">
             <operations>
-                <li Class="PatchOperationConditional">
-                    <xpath>Defs/*[contains(defName, "Scytheman") or contains(@Name, "Scytheman") or contains(@ParentName, "Scytheman") or .//*[contains(., "VVE_Scytheman")]]</xpath>
-                    <match Class="PatchOperationRemove">
-                        <xpath>Defs/*[contains(defName, "Scytheman") or contains(@Name, "Scytheman") or contains(@ParentName, "Scytheman") or .//*[contains(., "VVE_Scytheman")]]</xpath>
-                    </match>
+                <li Class="PatchOperationRemove">
+                    <xpath>Defs/Vehicles.VehicleDef[defName="VVE_Scytheman"]</xpath>
+                </li>
+                <li Class="PatchOperationRemove">
+                    <xpath>Defs/Vehicles.VehicleBuildDef[defName="VVE_Scytheman_Blueprint"]</xpath>
                 </li>
             </operations>
         </match>

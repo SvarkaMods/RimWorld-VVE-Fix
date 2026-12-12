@@ -1,47 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
     <Operation Class="PatchOperationFindMod">
-        <mods>
-            <li>OskarPotocki.VanillaVehiclesExpanded</li>
-        </mods>
+        <mods><li>OskarPotocki.VanillaVehiclesExpanded</li></mods>
         <match Class="PatchOperationSequence">
             <operations>
                 <li Class="PatchOperationConditional">
                     <xpath>Defs/Vehicles.VehicleDef[starts-with(defName, "VVE_")]/vehicleMovementPermissions</xpath>
-                    <match Class="PatchOperationRemove">
-                        <xpath>Defs/Vehicles.VehicleDef[starts-with(defName, "VVE_")]/vehicleMovementPermissions</xpath>
-                    </match>
+                    <match Class="PatchOperationRemove"><xpath>Defs/Vehicles.VehicleDef[starts-with(defName, "VVE_")]/vehicleMovementPermissions</xpath></match>
                 </li>
                 <li Class="PatchOperationConditional">
-                    <xpath>Defs/Vehicles.VehicleDef[starts-with(defName, "VVE_")]/properties/roles</xpath>
-                    <match Class="PatchOperationRemove">
-                        <xpath>Defs/Vehicles.VehicleDef[starts-with(defName, "VVE_")]/properties/roles</xpath>
+                    <xpath>Defs/Vehicles.VehicleDef[starts-with(defName, "VVE_") and count(comps/li[@Class="Vehicles.CompProperties_VehicleTurrets"]/turrets/li) = 0]/properties/roles</xpath>
+                    <match Class="PatchOperationReplace">
+                        <xpath>Defs/Vehicles.VehicleDef[starts-with(defName, "VVE_") and count(comps/li[@Class="Vehicles.CompProperties_VehicleTurrets"]/turrets/li) = 0]/properties/roles</xpath>
+                        <value><roles><li><key>driver</key><label>Driver</label><slots>1</slots><slotsToOperate>1</slotsToOperate><handlingTypes><li>Movement</li></handlingTypes></li><li><key>passenger</key><label>Passenger</label><slots>3</slots><slotsToOperate>0</slotsToOperate></li></roles></value>
                     </match>
+                    <nomatch Class="PatchOperationAdd">
+                        <xpath>Defs/Vehicles.VehicleDef[starts-with(defName, "VVE_") and count(comps/li[@Class="Vehicles.CompProperties_VehicleTurrets"]/turrets/li) = 0]/properties</xpath>
+                        <value><roles><li><key>driver</key><label>Driver</label><slots>1</slots><slotsToOperate>1</slotsToOperate><handlingTypes><li>Movement</li></handlingTypes></li><li><key>passenger</key><label>Passenger</label><slots>3</slots><slotsToOperate>0</slotsToOperate></li></roles></value>
+                    </nomatch>
                 </li>
-                <li Class="PatchOperationAdd">
-                    <xpath>Defs/Vehicles.VehicleDef[starts-with(defName, "VVE_")]/properties</xpath>
-                    <value>
-                        <roles>
-                            <li>
-                                <key>driver</key>
-                                <label>Driver</label>
-                                <slots>1</slots>
-                                <slotsToOperate>1</slotsToOperate>
-                                <handlingTypes>
-                                    <li>Movement</li>
-                                </handlingTypes>
-                            </li>
-                            <li>
-                                <key>gunner</key>
-                                <label>Gunner</label>
-                                <slots>1</slots>
-                                <slotsToOperate>1</slotsToOperate>
-                                <handlingTypes>
-                                    <li>Turret</li>
-                                </handlingTypes>
-                            </li>
-                        </roles>
-                    </value>
+                <li Class="PatchOperationConditional">
+                    <xpath>Defs/Vehicles.VehicleDef[starts-with(defName, "VVE_") and count(comps/li[@Class="Vehicles.CompProperties_VehicleTurrets"]/turrets/li) = 1]/properties/roles</xpath>
+                    <match Class="PatchOperationReplace">
+                        <xpath>Defs/Vehicles.VehicleDef[starts-with(defName, "VVE_") and count(comps/li[@Class="Vehicles.CompProperties_VehicleTurrets"]/turrets/li) = 1]/properties/roles</xpath>
+                        <value><roles><li><key>driver</key><label>Driver</label><slots>1</slots><slotsToOperate>1</slotsToOperate><handlingTypes><li>Movement</li></handlingTypes></li><li><key>gunner</key><label>Gunner</label><slots>1</slots><slotsToOperate>1</slotsToOperate><handlingTypes><li>Turret</li></handlingTypes></li><li><key>passenger</key><label>Passenger</label><slots>2</slots><slotsToOperate>0</slotsToOperate></li></roles></value>
+                    </match>
+                    <nomatch Class="PatchOperationAdd">
+                        <xpath>Defs/Vehicles.VehicleDef[starts-with(defName, "VVE_") and count(comps/li[@Class="Vehicles.CompProperties_VehicleTurrets"]/turrets/li) = 1]/properties</xpath>
+                        <value><roles><li><key>driver</key><label>Driver</label><slots>1</slots><slotsToOperate>1</slotsToOperate><handlingTypes><li>Movement</li></handlingTypes></li><li><key>gunner</key><label>Gunner</label><slots>1</slots><slotsToOperate>1</slotsToOperate><handlingTypes><li>Turret</li></handlingTypes></li><li><key>passenger</key><label>Passenger</label><slots>2</slots><slotsToOperate>0</slotsToOperate></li></roles></value>
+                    </nomatch>
+                </li>
+                <li Class="PatchOperationConditional">
+                    <xpath>Defs/Vehicles.VehicleDef[starts-with(defName, "VVE_") and count(comps/li[@Class="Vehicles.CompProperties_VehicleTurrets"]/turrets/li) &gt; 1]/properties/roles</xpath>
+                    <match Class="PatchOperationReplace">
+                        <xpath>Defs/Vehicles.VehicleDef[starts-with(defName, "VVE_") and count(comps/li[@Class="Vehicles.CompProperties_VehicleTurrets"]/turrets/li) &gt; 1]/properties/roles</xpath>
+                        <value><roles><li><key>driver</key><label>Driver</label><slots>1</slots><slotsToOperate>1</slotsToOperate><handlingTypes><li>Movement</li></handlingTypes></li><li><key>gunner</key><label>Gunner</label><slots>2</slots><slotsToOperate>1</slotsToOperate><handlingTypes><li>Turret</li></handlingTypes></li><li><key>passenger</key><label>Passenger</label><slots>2</slots><slotsToOperate>0</slotsToOperate></li></roles></value>
+                    </match>
+                    <nomatch Class="PatchOperationAdd">
+                        <xpath>Defs/Vehicles.VehicleDef[starts-with(defName, "VVE_") and count(comps/li[@Class="Vehicles.CompProperties_VehicleTurrets"]/turrets/li) &gt; 1]/properties</xpath>
+                        <value><roles><li><key>driver</key><label>Driver</label><slots>1</slots><slotsToOperate>1</slotsToOperate><handlingTypes><li>Movement</li></handlingTypes></li><li><key>gunner</key><label>Gunner</label><slots>2</slots><slotsToOperate>1</slotsToOperate><handlingTypes><li>Turret</li></handlingTypes></li><li><key>passenger</key><label>Passenger</label><slots>2</slots><slotsToOperate>0</slotsToOperate></li></roles></value>
+                    </nomatch>
                 </li>
             </operations>
         </match>
